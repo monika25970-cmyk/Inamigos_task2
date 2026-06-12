@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrightPath — Education for Every Child</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0A1628;
+    --navy-mid: #1A2F4A;
+    --navy-light: #2A4A6B;
+    --gold: #E8C547;
+    --gold-dim: #C9A930;
+    --parchment: #F5F0E8;
+    --parchment-dim: #D8D0C0;
+    --steel: #2A6496;
+    --white: #ffffff;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--parchment);
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 5%;
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(232,197,71,0.15);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.5rem; font-weight: 900;
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--parchment); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--parchment-dim);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--navy) !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 3px;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-dim) !important; color: var(--navy) !important; }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 5% 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 40%, rgba(42,100,150,0.25) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(232,197,71,0.08) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(232,197,71,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(232,197,71,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+  .hero-content { position: relative; max-width: 720px; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 28px; height: 2px; background: var(--gold);
+  }
+  .hero-headline {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--parchment);
+    margin-bottom: 0.5rem;
+  }
+  .hero-headline em {
+    font-style: italic;
+    color: var(--gold);
+    position: relative;
+    display: inline-block;
+  }
+  .hero-headline em svg {
+    position: absolute; bottom: -8px; left: 0;
+    width: 100%; height: 12px;
+    overflow: visible;
+  }
+  .hero-sub {
+    font-size: 1.125rem; font-weight: 300;
+    color: var(--parchment-dim);
+    max-width: 520px;
+    margin: 1.75rem 0 2.5rem;
+    line-height: 1.75;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    padding: 0.875rem 2rem;
+    font-family: var(--font-body); font-size: 0.9rem; font-weight: 600;
+    border: none; border-radius: 3px; cursor: pointer;
+    text-decoration: none; display: inline-block;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--gold-dim); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--parchment);
+    padding: 0.875rem 2rem;
+    font-family: var(--font-body); font-size: 0.9rem; font-weight: 500;
+    border: 1px solid rgba(245,240,232,0.3); border-radius: 3px; cursor: pointer;
+    text-decoration: none; display: inline-block;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Stats bar */
+  .hero-stats {
+    display: flex; gap: 3rem; flex-wrap: wrap;
+    margin-top: 4rem; padding-top: 2.5rem;
+    border-top: 1px solid rgba(245,240,232,0.12);
+  }
+  .stat-item {}
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: 2.5rem; font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.8rem; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--parchment-dim);
+    margin-top: 0.25rem;
+  }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 6rem 5%; }
+  .section-eyebrow {
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 0.6rem;
+    margin-bottom: 1rem;
+  }
+  .section-eyebrow::before {
+    content: ''; display: block;
+    width: 20px; height: 2px; background: var(--gold);
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900; line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--parchment);
+    margin-bottom: 1.25rem;
+  }
+  .section-body {
+    font-size: 1rem; font-weight: 300;
+    color: var(--parchment-dim);
+    line-height: 1.8; max-width: 520px;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--navy-mid); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-card {
+    background: var(--navy-light);
+    border: 1px solid rgba(232,197,71,0.15);
+    border-radius: 6px; padding: 2.5rem;
+    position: relative;
+  }
+  .about-card::before {
+    content: '"';
+    font-family: var(--font-display);
+    font-size: 8rem; line-height: 0.7;
+    color: var(--gold);
+    opacity: 0.18;
+    position: absolute; top: 1.5rem; left: 1.5rem;
+    pointer-events: none;
+  }
+  .about-quote {
+    font-family: var(--font-display);
+    font-size: 1.25rem; font-style: italic;
+    color: var(--parchment);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    position: relative; z-index: 1;
+  }
+  .about-quote-author {
+    font-size: 0.8rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .about-badge {
+    position: absolute; bottom: -1.25rem; right: 2rem;
+    background: var(--gold); color: var(--navy);
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 0.04em;
+    border-radius: 3px;
+  }
+  .about-values { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .value-row {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1rem 0; border-bottom: 1px solid rgba(245,240,232,0.08);
+  }
+  .value-row:last-child { border-bottom: none; }
+  .value-icon {
+    width: 36px; height: 36px; min-width: 36px;
+    background: rgba(232,197,71,0.1);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .value-text h4 {
+    font-size: 0.9rem; font-weight: 600; color: var(--parchment);
+    margin-bottom: 0.25rem;
+  }
+  .value-text p {
+    font-size: 0.825rem; color: var(--parchment-dim); font-weight: 300;
+  }
+
+  /* ── PROGRAMS ── */
+  #programs { background: var(--navy); }
+  .programs-header { max-width: 600px; margin-bottom: 3.5rem; }
+  .programs-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .program-card {
+    background: var(--navy-mid);
+    border: 1px solid rgba(245,240,232,0.08);
+    border-radius: 6px; padding: 2.25rem;
+    transition: border-color 0.25s, transform 0.2s;
+    cursor: default;
+  }
+  .program-card:hover {
+    border-color: rgba(232,197,71,0.4);
+    transform: translateY(-4px);
+  }
+  .program-tag {
+    display: inline-block;
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold); background: rgba(232,197,71,0.1);
+    padding: 0.3rem 0.7rem; border-radius: 2px;
+    margin-bottom: 1.25rem;
+  }
+  .program-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+  .program-title {
+    font-family: var(--font-display);
+    font-size: 1.35rem; font-weight: 700;
+    color: var(--parchment); margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+  .program-desc {
+    font-size: 0.875rem; color: var(--parchment-dim);
+    font-weight: 300; line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
+  .program-meta {
+    display: flex; gap: 1.5rem;
+    border-top: 1px solid rgba(245,240,232,0.08);
+    padding-top: 1.25rem;
+  }
+  .meta-item { font-size: 0.75rem; color: var(--parchment-dim); font-weight: 500; }
+  .meta-item strong { color: var(--gold); display: block; font-size: 1rem; font-family: var(--font-display); }
+
+  /* ── IMPACT ── */
+  #impact { background: var(--navy-mid); }
+  .impact-inner { max-width: 1100px; margin: 0 auto; }
+  .impact-header { text-align: center; margin-bottom: 4rem; }
+  .impact-header .section-eyebrow { justify-content: center; }
+  .impact-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2px; background: rgba(232,197,71,0.1);
+    border: 1px solid rgba(232,197,71,0.15); border-radius: 6px; overflow: hidden;
+  }
+  .impact-cell {
+    background: var(--navy-mid);
+    padding: 2.5rem 2rem;
+    text-align: center;
+  }
+  .impact-number {
+    font-family: var(--font-display);
+    font-size: 3rem; font-weight: 900;
+    color: var(--gold); line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .impact-label {
+    font-size: 0.825rem; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--parchment-dim);
+  }
+  .impact-story {
+    margin-top: 4rem;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .story-card {
+    background: var(--navy-light);
+    border: 1px solid rgba(245,240,232,0.08);
+    border-radius: 6px; padding: 2rem;
+    position: relative; overflow: hidden;
+  }
+  .story-card::after {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--gold);
+  }
+  .story-text {
+    font-size: 0.9rem; line-height: 1.75;
+    color: var(--parchment-dim); font-weight: 300;
+    margin-bottom: 1.25rem;
+  }
+  .story-name {
+    font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--parchment);
+  }
+  .story-role { font-size: 0.75rem; color: var(--gold); margin-top: 0.2rem; }
+
+  /* ── TEAM ── */
+  #team { background: var(--navy); }
+  .team-header { max-width: 550px; margin-bottom: 3.5rem; }
+  .team-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+  .team-card {
+    background: var(--navy-mid);
+    border: 1px solid rgba(245,240,232,0.08);
+    border-radius: 6px; padding: 2rem;
+    text-align: center;
+    transition: border-color 0.25s;
+  }
+  .team-card:hover { border-color: rgba(232,197,71,0.3); }
+  .team-avatar {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: var(--navy-light);
+    border: 2px solid rgba(232,197,71,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.75rem;
+    margin: 0 auto 1.25rem;
+  }
+  .team-name {
+    font-family: var(--font-display);
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--parchment); margin-bottom: 0.3rem;
+  }
+  .team-role {
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.75rem;
+  }
+  .team-bio {
+    font-size: 0.82rem; color: var(--parchment-dim);
+    font-weight: 300; line-height: 1.65;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--navy-mid); }
+  .contact-inner {
+    max-width: 1000px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: start;
+  }
+  .contact-info {}
+  .contact-detail {
+    display: flex; align-items: flex-start; gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .contact-icon {
+    width: 40px; height: 40px; min-width: 40px;
+    background: rgba(232,197,71,0.1);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .contact-detail-text h4 {
+    font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.25rem;
+  }
+  .contact-detail-text p {
+    font-size: 0.875rem; color: var(--parchment-dim); font-weight: 300;
+  }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-label {
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--parchment-dim);
+  }
+  .form-input, .form-textarea {
+    background: var(--navy-light);
+    border: 1px solid rgba(245,240,232,0.15);
+    border-radius: 3px;
+    padding: 0.75rem 1rem;
+    color: var(--parchment);
+    font-family: var(--font-body); font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-input:focus, .form-textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-textarea { min-height: 120px; resize: vertical; }
+  .form-input::placeholder, .form-textarea::placeholder { color: rgba(245,240,232,0.3); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060E1A;
+    padding: 3rem 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1.5rem;
+    border-top: 1px solid rgba(232,197,71,0.1);
+  }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.25rem; font-weight: 900;
+    color: var(--gold); letter-spacing: -0.02em;
+  }
+  .footer-logo span { color: var(--parchment-dim); }
+  .footer-copy {
+    font-size: 0.8rem; color: rgba(245,240,232,0.35);
+  }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a {
+    font-size: 0.8rem; color: rgba(245,240,232,0.4);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ── COUNTER ANIMATION ── */
+  @keyframes countUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .count-anim { animation: countUp 0.6s ease forwards; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 4%; }
+    .nav-links { display: none; }
+    #home { padding: 7rem 4% 4rem; }
+    .about-grid, .impact-story, .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-stats { gap: 2rem; }
+    .footer-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#home" class="nav-logo">Bright<span>Path</span></a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact" class="nav-cta">Get Involved</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Education NGO · Est. 2018</div>
+    <h1 class="hero-headline">
+      Every child deserves a<br>
+      <em>bright future.
+        <svg viewBox="0 0 200 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M4 9 Q50 3 100 7 Q150 11 196 5" stroke="#E8C547" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.7"/>
+        </svg>
+      </em>
+    </h1>
+    <p class="hero-sub">
+      BrightPath connects underserved youth with quality education, skilled mentors, and the tools they need to build meaningful lives.
+    </p>
+    <div class="hero-actions">
+      <a href="#programs" class="btn-primary">Explore Programs</a>
+      <a href="#contact" class="btn-outline">Donate Today</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number" data-target="12400">12,400+</div>
+        <div class="stat-label">Students Reached</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">340+</div>
+        <div class="stat-label">Mentors Trained</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">28</div>
+        <div class="stat-label">Districts Served</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">91%</div>
+        <div class="stat-label">Graduation Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-card">
+        <p class="about-quote">
+          "Education is not preparation for life; education is life itself. We exist to ensure no child is left outside that door."
+        </p>
+        <div class="about-quote-author">— Dr. Amara Osei, Founder</div>
+        <div class="about-badge">Founded 2018</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-eyebrow">Our Story</div>
+      <h2 class="section-title">Built on the belief that potential is universal.</h2>
+      <p class="section-body">
+        BrightPath began as a single tutoring center in Accra and has grown into a regional force for educational equity. We work in partnership with communities — not above them — to co-design programs that actually stick.
+      </p>
+      <div class="about-values">
+        <div class="value-row">
+          <div class="value-icon">🌱</div>
+          <div class="value-text">
+            <h4>Community-Led Growth</h4>
+            <p>Programs are shaped by the families and teachers who live inside them, not by distant donors.</p>
+          </div>
+        </div>
+        <div class="value-row">
+          <div class="value-icon">🔬</div>
+          <div class="value-text">
+            <h4>Evidence-Based Methods</h4>
+            <p>Every curriculum is piloted, measured, and refined. We chase outcomes, not optics.</p>
+          </div>
+        </div>
+        <div class="value-row">
+          <div class="value-icon">🤝</div>
+          <div class="value-text">
+            <h4>Long-Term Commitment</h4>
+            <p>We stay. When a cohort graduates, we track outcomes for five years and come back to learn.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROGRAMS ── -->
+<section id="programs">
+  <div class="programs-header">
+    <div class="section-eyebrow">What We Do</div>
+    <h2 class="section-title">Programs designed around real lives.</h2>
+    <p class="section-body">From early literacy to career pathways, our programs meet students wherever they are.</p>
+  </div>
+  <div class="programs-grid">
+
+    <div class="program-card">
+      <span class="program-tag">Ages 5–10</span>
+      <span class="program-icon">📖</span>
+      <h3 class="program-title">Early Literacy Initiative</h3>
+      <p class="program-desc">Structured phonics, storytelling, and reading comprehension delivered through trained community volunteers and a library-in-a-box model that reaches even the most remote classrooms.</p>
+      <div class="program-meta">
+        <div class="meta-item"><strong>3,200</strong>Children enrolled</div>
+        <div class="meta-item"><strong>14</strong>Districts</div>
+      </div>
+    </div>
+
+    <div class="program-card">
+      <span class="program-tag">Ages 11–17</span>
+      <span class="program-icon">💻</span>
+      <h3 class="program-title">Digital Skills Lab</h3>
+      <p class="program-desc">Hands-on computing, coding fundamentals, and digital citizenship in refurbished tech labs. Bridging the digital divide one student at a time with curriculum co-developed with tech industry partners.</p>
+      <div class="program-meta">
+        <div class="meta-item"><strong>1,800</strong>Graduates</div>
+        <div class="meta-item"><strong>22</strong>Partner labs</div>
+      </div>
+    </div>
+
+    <div class="program-card">
+      <span class="program-tag">Ages 16–24</span>
+      <span class="program-icon">🎓</span>
+      <h3 class="program-title">Scholarship & Mentorship</h3>
+      <p class="program-desc">Full and partial scholarships paired with a dedicated mentor from the student's own field of interest. Monthly check-ins, career workshops, and an alumni network that opens real doors.</p>
+      <div class="program-meta">
+        <div class="meta-item"><strong>640</strong>Scholars</div>
+        <div class="meta-item"><strong>91%</strong>Completion rate</div>
+      </div>
+    </div>
+
+    <div class="program-card">
+      <span class="program-tag">Adults</span>
+      <span class="program-icon">👩‍🏫</span>
+      <h3 class="program-title">Teacher Development</h3>
+      <p class="program-desc">Intensive professional development for government school teachers, focusing on inclusive pedagogy, assessment literacy, and classroom wellbeing. Because a great teacher multiplies every dollar spent.</p>
+      <div class="program-meta">
+        <div class="meta-item"><strong>340</strong>Teachers trained</div>
+        <div class="meta-item"><strong>8,000</strong>Students impacted</div>
+      </div>
+    </div>
+
+    <div class="program-card">
+      <span class="program-tag">Community</span>
+      <span class="program-icon">🏘️</span>
+      <h3 class="program-title">Parent Engagement</h3>
+      <p class="program-desc">Weekly parent circles, home-reading kits, and family education sessions that treat caregivers as full partners in their child's learning — not just bystanders.</p>
+      <div class="program-meta">
+        <div class="meta-item"><strong>5,400</strong>Families engaged</div>
+        <div class="meta-item"><strong>Weekly</strong>Sessions</div>
+      </div>
+    </div>
+
+    <div class="program-card">
+      <span class="program-tag">New 2024</span>
+      <span class="program-icon">🌍</span>
+      <h3 class="program-title">Girls in STEM</h3>
+      <p class="program-desc">A dedicated track within our Digital Skills Lab focused on closing the gender gap in science and technology. Includes female role model speakers, all-girls coding clubs, and STEM competitions.</p>
+      <div class="program-meta">
+        <div class="meta-item"><strong>420</strong>Girls enrolled</div>
+        <div class="meta-item"><strong>6</strong>Chapters</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── IMPACT ── -->
+<section id="impact">
+  <div class="impact-inner">
+    <div class="impact-header">
+      <div class="section-eyebrow">Our Impact</div>
+      <h2 class="section-title">Numbers that tell a human story.</h2>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-cell">
+        <div class="impact-number">12,400+</div>
+        <div class="impact-label">Students Reached</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-number">91%</div>
+        <div class="impact-label">Graduation Rate</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-number">340</div>
+        <div class="impact-label">Mentors Active</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-number">28</div>
+        <div class="impact-label">Districts Served</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-number">6</div>
+        <div class="impact-label">Countries</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-number">$2.1M</div>
+        <div class="impact-label">In Scholarships</div>
+      </div>
+    </div>
+
+    <div class="impact-story">
+      <div class="story-card">
+        <p class="story-text">
+          "I was the first in my family to finish secondary school. My BrightPath mentor helped me apply to university and stayed with me through every rejection and every acceptance. Today I'm a software engineer in Nairobi — and I mentor two BrightPath kids myself."
+        </p>
+        <div class="story-name">Kofi Mensah</div>
+        <div class="story-role">Software Engineer · BrightPath Alumnus, 2021</div>
+      </div>
+      <div class="story-card">
+        <p class="story-text">
+          "Before BrightPath, I couldn't read. Not a single word. Within eight months of the literacy program, I was reading to my own children at night. That is a gift no one can take from us."
+        </p>
+        <div class="story-name">Fatima Al-Rashid</div>
+        <div class="story-role">Parent Participant · Literacy Program, Tamale</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TEAM ── -->
+<section id="team">
+  <div class="team-header">
+    <div class="section-eyebrow">The Team</div>
+    <h2 class="section-title">People who believe in the work.</h2>
+    <p class="section-body">Our team spans educators, technologists, and community organizers united by a single conviction: every child can thrive.</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar">👩🏾‍🎓</div>
+      <div class="team-name">Dr. Amara Osei</div>
+      <div class="team-role">Founder & CEO</div>
+      <p class="team-bio">Former UNICEF education advisor with 20 years building grassroots learning systems across West Africa.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">👨🏽‍💼</div>
+      <div class="team-name">Taiwo Adeyemi</div>
+      <div class="team-role">Director of Programs</div>
+      <p class="team-bio">Curriculum designer and ex-teacher who obsesses over what actually works in low-resource classrooms.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">👩🏻‍💻</div>
+      <div class="team-name">Mei-Lin Zhao</div>
+      <div class="team-role">Head of Technology</div>
+      <p class="team-bio">Engineer who left Silicon Valley to build digital infrastructure for communities that need it most.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">👨🏿‍🤝‍👨🏾</div>
+      <div class="team-name">Emmanuel Darko</div>
+      <div class="team-role">Community Relations</div>
+      <p class="team-bio">Grew up in one of the communities we now serve. Knows every village chief and every school headmaster by name.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <div class="section-eyebrow">Get Involved</div>
+      <h2 class="section-title">Join us. Every action matters.</h2>
+      <p class="section-body" style="margin-bottom: 2.5rem;">
+        Whether you want to donate, volunteer, partner your organization, or sponsor a child's education — we'd love to hear from you.
+      </p>
+      <div class="contact-detail">
+        <div class="contact-icon">📍</div>
+        <div class="contact-detail-text">
+          <h4>Address</h4>
+          <p>14 Innovation Drive, Accra, Ghana</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-detail-text">
+          <h4>Email</h4>
+          <p>hello@brightpath.org</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">📞</div>
+        <div class="contact-detail-text">
+          <h4>Phone</h4>
+          <p>+233 24 000 1234</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="contact-form">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input type="text" class="form-input" placeholder="e.g. Amina Diallo">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">How Would You Like to Help?</label>
+          <input type="text" class="form-input" placeholder="Donate, volunteer, partner...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Tell us about yourself or your organization..."></textarea>
+        </div>
+        <button class="btn-primary" style="align-self: flex-start; margin-top: 0.5rem;" onclick="alert('Thank you! We\'ll be in touch soon. 🌟')">
+          Send Message
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">Bright<span>Path</span></div>
+  <p class="footer-copy">© 2025 BrightPath Foundation. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#programs">Programs</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll offset for fixed nav
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(anchor.getAttribute('href'));
+      if (target) {
+        window.scrollTo({ top: target.offsetTop - 72, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Intersection observer for subtle fade-in
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.program-card, .team-card, .story-card, .value-row').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
